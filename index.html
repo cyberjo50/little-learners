@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Little Learners: short narrated cartoon lessons for kids. Watch, listen and learn!">
+<meta property="og:title" content="Little Learners">
+<meta property="og:description" content="Short narrated cartoon lessons for kids. First lesson: Construction Trucks.">
+<meta property="og:image" content="https://cyberjo50.github.io/little-learners/lessons/construction-trucks.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%23FFC629' stroke='%231A1A1A' stroke-width='4'/%3E%3C/svg%3E">
+<title>Little Learners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFC629,#13243A);--sky:light-dark(#4DB4FF,#1D3A5C);--panel:light-dark(#FFFFFF,#1C3150);
+--ink:light-dark(#1A1A1A,#FFF6DA);--soft:light-dark(#4A3A00,#C9D6E8);--red:#E2553D;--yel:#FFC629;--line:light-dark(#1A1A1A,#0B1626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.chip b{font-family:Fredoka,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sky);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,44px));padding-bottom:84px;position:relative;overflow:hidden}
+.top svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:70px;display:block}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative}
+.brand h1{margin:0;font-size:clamp(36px,6vw,58px);line-height:1.02;color:#fff;font-weight:700;-webkit-text-stroke:2px #1A1A1A;paint-order:stroke fill;text-shadow:0 4px 0 #1A1A1A}
+.brand p{margin:6px 0 0;font-size:clamp(17px,2.2vw,21px);font-weight:800;color:#0B2A4A;width:100%}
+:root[data-theme=dark] .brand p{color:#E8F2FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand p{color:#E8F2FF}}
+.sun{width:64px;height:64px;flex:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;margin-top:22px;position:relative}
+.card{display:flex;flex-direction:column;background:var(--panel);border:4px solid var(--line);border-radius:26px;box-shadow:0 7px 0 var(--line);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px) rotate(-.4deg)}
+.card:focus-visible{outline:5px solid var(--red);outline-offset:4px}
+.card.big{grid-column:span 2}
+@media(max-width:720px){.card.big{grid-column:auto}}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:4px solid var(--line)}
+.card .txt{padding:16px 20px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.card h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.05;flex:1 1 220px}
+.card .meta{font-weight:800;color:var(--soft);font-size:15px;width:100%}
+.playdot{width:62px;height:62px;border-radius:50%;background:var(--red);border:4px solid var(--line);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 var(--line)}
+.soon{border-style:dashed;box-shadow:none;background:transparent;justify-content:center;align-items:center;text-align:center;padding:28px;min-height:220px}
+.soon h3{flex:none;font-size:26px}
+.soon p{margin:6px 0 0;font-weight:700;color:var(--soft)}
+#player[hidden],#home[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.05;flex:1 1 260px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;border:4px solid var(--line);background:#fff;color:#1A1A1A;font-size:20px;font-weight:600;cursor:pointer;box-shadow:0 5px 0 var(--line);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.btn:focus-visible{outline:5px solid var(--red);outline-offset:3px}
+.btn.red{background:var(--red);color:#fff}
+.btn.blue{background:#3BA7FF;color:#08213A}
+.btn svg{width:26px;height:26px;flex:none}
+.screen{background:#000;border:5px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 var(--line)}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.ctrls{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.ctrls .btn{flex:1 1 180px;min-height:68px;font-size:23px}
+.tip{margin-top:16px;background:var(--panel);border:4px solid var(--line);border-radius:20px;padding:14px 18px;font-weight:700}
+.tip[hidden]{display:none}
+.tip b{font-family:Fredoka,system-ui,sans-serif;font-size:20px}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.status{font-weight:800;margin-top:12px;min-height:1.5em}
+h2.sub{font-size:clamp(24px,3.4vw,34px);margin:34px 0 14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:14px}
+.chip{display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:4px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;text-align:center;box-shadow:0 5px 0 var(--line);font:inherit}
+.chip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.chip b{display:block;padding:8px 6px 10px;font-size:18px;font-weight:600;line-height:1.1}
+.chip.on{background:var(--red);color:#fff;transform:translateY(-3px)}
+.chip:focus-visible{outline:5px solid var(--red);outline-offset:3px}
+.chip .all{aspect-ratio:4/3;display:grid;place-items:center;background:var(--yel);border-bottom:0}
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom,0px));font-weight:700;color:var(--soft);text-align:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){.card,.chip,.btn{transition:none}.card:hover{transform:none}}
+</style>
+
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1A1A1A" stroke-width="3"><g fill="#FFC629"><circle cx="32" cy="32" r="15"/></g><g stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></g><circle cx="27" cy="30" r="2" fill="#1A1A1A"/><circle cx="37" cy="30" r="2" fill="#1A1A1A"/><path d="M26 36q6 5 12 0" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h1>Little Learners</h1>
+      <p>Pick a lesson, press play, and learn something new!</p>
+    </div>
+    <main id="home">
+      <div class="lessons" id="lessons"></div>
+    </main>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C200 0 380 60 600 28 C820 0 1000 50 1200 22 V70 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<section class="band" id="player" hidden>
+  <div class="wrap">
+    <div class="bar">
+      <a class="btn" href="#" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All lessons</a>
+      <h2 id="ltitle">Lesson</h2>
+    </div>
+    <div class="screen" id="screen">
+      <video id="vid" controls playsinline preload="metadata" x-webkit-airplay="allow"></video>
+    </div>
+    <div class="ctrls">
+      <button class="btn red" id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play</span></button>
+      <button class="btn blue" id="cast" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="19.5" r="1" fill="currentColor"/></svg>Watch on TV</button>
+      <button class="btn" id="full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div class="tip" id="tip" hidden>
+      <b>Watch on your TV</b>
+      <ul>
+        <li>Chrome on a computer: click the menu (three dots, top right), choose Cast, save and share, then Cast, and pick your TV. Then press Full screen here.</li>
+        <li>iPhone or iPad: open Control Center, tap Screen Mirroring, pick your TV, then press Full screen here.</li>
+        <li>Your TV (Chromecast, Google TV, Apple TV or an AirPlay TV) must be on the same Wi-Fi.</li>
+      </ul>
+    </div>
+    <h2 class="sub" id="jumph">Jump to a part</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+
+<script>
+{
+const LESSONS = [
+  {
+    id: 'construction-trucks',
+    title: 'Construction Trucks',
+    meta: '11 trucks \u00b7 about 4 minutes \u00b7 say-it-with-me',
+    video: 'lessons/construction-trucks.mp4',
+    poster: 'lessons/construction-trucks.jpg',
+    jumpLabel: 'Jump to a truck',
+    parts: [
+      {id:'excavator',name:'Excavator',t:10.47},
+      {id:'wheeled-excavator',name:'Wheeled Excavator',t:30.04},
+      {id:'backhoe-loader',name:'Backhoe Loader',t:46.79},
+      {id:'skid-steer',name:'Skid Steer',t:62.46},
+      {id:'wheel-loader',name:'Wheel Loader',t:77.96},
+      {id:'dump-truck',name:'Dump Truck',t:95.29},
+      {id:'cement-mixer',name:'Cement Mixer',t:110.91},
+      {id:'telehandler',name:'Telehandler',t:126.11},
+      {id:'crane',name:'Crane',t:142.84},
+      {id:'road-grader',name:'Road Grader',t:159.26},
+      {id:'road-roller',name:'Road Roller',t:174.22},
+      {id:'recap',name:'Say them all',t:189.29}
+    ],
+    thumb: p => p.id === 'recap' ? '' : 'lessons/trucks/' + p.id + '.jpg'
+  }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v = $('#vid'), playBtn = $('#play'), castBtn = $('#cast'), status = $('#status'), tip = $('#tip');
+let cur = null;
+
+$('#lessons').innerHTML = LESSONS.map((l, i) => `
+  <a class="card${i === 0 ? ' big' : ''}" href="#${esc(l.id)}">
+    <img src="${esc(l.poster)}" alt="">
+    <div class="txt">
+      <h3>${esc(l.title)}</h3>
+      <span class="playdot" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span class="meta">${esc(l.meta)}</span>
+    </div>
+  </a>`).join('') + `
+  <div class="card soon"><div><h3>More lessons coming soon</h3><p>New videos will show up here.</p></div></div>`;
+
+function open(l) {
+  cur = l;
+  $('#home').hidden = true;
+  $('#player').hidden = false;
+  $('#ltitle').textContent = l.title;
+  $('#jumph').textContent = l.jumpLabel || 'Jump to a part';
+  if (v.getAttribute('src') !== l.video) { v.src = l.video; v.poster = l.poster; }
+  $('#chips').innerHTML = l.parts.map((p, i) => {
+    const th = l.thumb(p);
+    const pic = th ? `<img src="${esc(th)}" alt="" loading="lazy">`
+      : `<span class="all" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="#1A1A1A"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>`;
+    return `<button class="chip" type="button" data-i="${i}">${pic}<b>${esc(p.name)}</b></button>`;
+  }).join('');
+  window.scrollTo(0, 0);
+}
+function home() {
+  cur = null;
+  v.pause();
+  $('#player').hidden = true;
+  $('#home').hidden = false;
+}
+function route() {
+  const id = location.hash.slice(1);
+  const l = LESSONS.find(x => x.id === id);
+  l ? open(l) : home();
+}
+addEventListener('hashchange', route);
+route();
+
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b || !cur) return;
+  v.currentTime = cur.parts[+b.dataset.i].t;
+  v.play().catch(() => {});
+  $('#screen').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+});
+v.addEventListener('timeupdate', () => {
+  if (!cur) return;
+  let k = -1;
+  cur.parts.forEach((p, i) => { if (v.currentTime >= p.t - 0.05) k = i; });
+  document.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('on', i === k));
+});
+
+const setPlay = () => {
+  const p = v.paused;
+  playBtn.querySelector('span').textContent = p ? 'Play' : 'Pause';
+  playBtn.querySelector('svg').innerHTML = p ? '<path d="M7 4.5v15l13-7.5z"/>' : '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>';
+};
+v.addEventListener('play', setPlay); v.addEventListener('pause', setPlay); v.addEventListener('ended', setPlay);
+playBtn.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
+
+// Cast to TV: Chrome (Chromecast / Google TV) via Remote Playback, Safari via AirPlay
+const say = m => { status.textContent = m; };
+if (v.remote) {
+  v.remote.addEventListener('connecting', () => say('Connecting to your TV\u2026'));
+  v.remote.addEventListener('connect', () => { say('Playing on your TV!'); tip.hidden = true; v.play().catch(() => {}); });
+  v.remote.addEventListener('disconnect', () => say('Back on this screen.'));
+}
+v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged', () => {
+  say(v.webkitCurrentPlaybackTargetIsWireless ? 'Playing on your TV!' : 'Back on this screen.');
+});
+castBtn.addEventListener('click', async () => {
+  tip.hidden = false;
+  say('');
+  try {
+    if (typeof v.webkitShowPlaybackTargetPicker === 'function') { v.webkitShowPlaybackTargetPicker(); return; }
+    if (v.remote && typeof v.remote.prompt === 'function') { await v.remote.prompt(); }
+  } catch (e) {
+    if (e && e.name !== 'AbortError') say('Use the steps below to send it to your TV.');
+  }
+});
+
+$('#full').addEventListener('click', () => {
+  const el = $('#screen');
+  try {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  } catch (e) {}
+});
+}
+</script>
+
+</body>
+</html>
