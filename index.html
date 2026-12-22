@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Little Learners: short narrated cartoon lessons for kids. Watch, listen and learn!">
 <meta property="og:title" content="Little Learners">
-<meta property="og:description" content="Short narrated cartoon lessons for kids. First lesson: Construction Trucks.">
+<meta property="og:description" content="Short narrated cartoon lessons for kids: Construction Trucks and Numbers 1 to 10.">
 <meta property="og:image" content="https://cyberjo50.github.io/little-learners/lessons/construction-trucks.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%23FFC629' stroke='%231A1A1A' stroke-width='4'/%3E%3C/svg%3E">
 <title>Little Learners</title>
@@ -70,6 +70,25 @@ h2.sub{font-size:clamp(24px,3.4vw,34px);margin:34px 0 14px}
 .chip.on{background:var(--red);color:#fff;transform:translateY(-3px)}
 .chip:focus-visible{outline:5px solid var(--red);outline-offset:3px}
 .chip .all{aspect-ratio:4/3;display:grid;place-items:center;background:var(--yel);border-bottom:0}
+.chip .numtile{aspect-ratio:4/3;display:grid;place-items:center;font:700 68px/1 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--c);-webkit-text-stroke:2px #1A1A1A;paint-order:stroke fill;background:#fff}
+.chip .numtile.word{background:var(--yel);color:#1A1A1A;-webkit-text-stroke:0;font-size:40px}
+.game{margin-top:34px;background:var(--panel);border:4px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line);padding:clamp(16px,3vw,28px)}
+.game[hidden]{display:none}
+.game h2{margin:0 0 4px;font-size:clamp(26px,3.6vw,36px);line-height:1.1}
+.game p{margin:0 0 16px;font-weight:700;color:var(--soft)}
+.grow{display:flex;gap:12px;flex-wrap:wrap}
+.grow .btn[hidden]{display:none}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,24px);margin:20px 0 8px}
+.picks[hidden]{display:none}
+.pick{aspect-ratio:1;border:5px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 6px 0 var(--line);font:700 clamp(64px,15vw,160px)/1 Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--c);-webkit-text-stroke:3px #1A1A1A;paint-order:stroke fill;cursor:pointer;display:grid;place-items:center;padding:0}
+.pick:focus-visible{outline:5px solid var(--red);outline-offset:4px}
+.pick.win{background:#FFE58A;transform:scale(1.06)}
+.pick.no{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.gmsg{font:600 clamp(22px,3vw,30px)/1.2 Fredoka,system-ui,sans-serif;min-height:1.3em;margin-top:10px;color:var(--red)}
+.stars{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;align-items:center;margin-top:8px}
+.stars svg{width:40px;height:40px;flex:none}
+@media (prefers-reduced-motion:reduce){.pick.no{animation:none}}
 footer{padding-bottom:max(28px,env(safe-area-inset-bottom,0px));font-weight:700;color:var(--soft);text-align:center;font-size:15px}
 @media (prefers-reduced-motion:reduce){.card,.chip,.btn{transition:none}.card:hover{transform:none}}
 </style>
@@ -115,6 +134,17 @@ footer{padding-bottom:max(28px,env(safe-area-inset-bottom,0px));font-weight:700;
     </div>
     <h2 class="sub" id="jumph">Jump to a part</h2>
     <div class="chips" id="chips"></div>
+    <div class="game" id="game" hidden>
+      <h2>Tap the number game</h2>
+      <p>Listen, then tap the number you hear. Turn the sound on!</p>
+      <div class="grow">
+        <button class="btn red" id="gstart" type="button">Start the game</button>
+        <button class="btn" id="gagain" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Hear it again</button>
+      </div>
+      <div class="picks" id="picks" hidden></div>
+      <div class="gmsg" id="gmsg" role="status"></div>
+      <div class="stars" id="stars"></div>
+    </div>
   </div>
 </section>
 
@@ -144,16 +174,103 @@ const LESSONS = [
       {id:'recap',name:'Say them all',t:189.29}
     ],
     thumb: p => p.id === 'recap' ? '' : 'lessons/trucks/' + p.id + '.jpg'
+  },
+  {
+    id: 'numbers',
+    title: 'Numbers 1 to 10',
+    meta: 'Count from 1 to 10 \u00b7 find-the-number game',
+    video: 'lessons/numbers.mp4',
+    poster: 'lessons/numbers.jpg',
+    jumpLabel: 'Jump to a number',
+    game: 'numbers',
+    parts: [
+      {id:'n1',label:'1',name:'One',t:7.0},
+      {id:'n2',label:'2',name:'Two',t:17.13},
+      {id:'n3',label:'3',name:'Three',t:28.44},
+      {id:'n4',label:'4',name:'Four',t:40.83},
+      {id:'n5',label:'5',name:'Five',t:54.22},
+      {id:'n6',label:'6',name:'Six',t:68.94},
+      {id:'n7',label:'7',name:'Seven',t:84.4},
+      {id:'n8',label:'8',name:'Eight',t:100.99},
+      {id:'n9',label:'9',name:'Nine',t:118.59},
+      {id:'n10',label:'10',name:'Ten',t:137.59},
+      {id:'game',label:'?',name:'Find the number',t:157.35,word:true},
+      {id:'count',label:'1-10',name:'Count to ten',t:188.98,word:true}
+    ]
   }
 ];
+const NC = ['#E2553D','#F7941D','#E8B400','#2EB872','#2D9CDB','#8E5CF7','#FF5FA2','#14B8A6','#FF7A45','#4F6BFF'];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const v = $('#vid'), playBtn = $('#play'), castBtn = $('#cast'), status = $('#status'), tip = $('#tip');
 let cur = null;
 
+// Tap the number game (numbers lesson)
+const AUD = 'lessons/numbers/';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#FFC629" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+let gTarget = 0, gLast = 0, gStars = 0, gBusy = false, gAudio = null, gRun = 0;
+function say2(file) {
+  return new Promise(res => {
+    try {
+      if (gAudio) { gAudio.pause(); }
+      const a = new Audio(AUD + file + '.mp3');
+      gAudio = a;
+      a.onended = res; a.onerror = res;
+      a.play().catch(res);
+    } catch (e) { res(); }
+  });
+}
+function stopGame() {
+  gRun++; gBusy = false;
+  if (gAudio) { try { gAudio.pause(); } catch (e) {} }
+  $('#picks').hidden = true; $('#gagain').hidden = true;
+  $('#gstart').textContent = 'Start the game';
+  $('#gmsg').textContent = ''; $('#stars').innerHTML = ''; gStars = 0;
+}
+function newRound(run) {
+  if (run !== gRun) return;
+  let t;
+  do { t = 1 + Math.floor(Math.random() * 10); } while (t === gLast);
+  gLast = t; gTarget = t;
+  const opts = [t];
+  while (opts.length < 3) { const o = 1 + Math.floor(Math.random() * 10); if (!opts.includes(o)) opts.push(o); }
+  opts.sort(() => Math.random() - 0.5);
+  $('#picks').innerHTML = opts.map(n => `<button class="pick" type="button" data-n="${n}" style="--c:${NC[n - 1]}" aria-label="${n}">${n}</button>`).join('');
+  $('#picks').hidden = false;
+  $('#gmsg').textContent = '';
+  gBusy = false;
+  say2('wf' + t);
+}
+$('#gstart').addEventListener('click', () => {
+  stopGame();
+  const run = gRun;
+  v.pause();
+  $('#gstart').textContent = 'New game';
+  $('#gagain').hidden = false;
+  say2('w_start').then(() => newRound(run));
+});
+$('#gagain').addEventListener('click', () => { if (gTarget) say2('wf' + gTarget); });
+$('#picks').addEventListener('click', e => {
+  const b = e.target.closest('.pick');
+  if (!b || gBusy) return;
+  const n = +b.dataset.n, run = gRun;
+  if (n === gTarget) {
+    gBusy = true;
+    b.classList.add('win');
+    gStars++;
+    $('#stars').insertAdjacentHTML('beforeend', STAR);
+    $('#gmsg').textContent = gStars % 5 === 0 ? 'Great job, Kian! ' + gStars + ' stars!' : 'Yes! That\u2019s ' + n + '!';
+    say2('wy' + n).then(() => setTimeout(() => newRound(run), 500));
+  } else {
+    b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+    $('#gmsg').textContent = 'Try again!';
+    say2('w_try');
+  }
+});
+
 $('#lessons').innerHTML = LESSONS.map((l, i) => `
-  <a class="card${i === 0 ? ' big' : ''}" href="#${esc(l.id)}">
+  <a class="card${i === 0 && LESSONS.length === 1 ? ' big' : ''}" href="#${esc(l.id)}">
     <img src="${esc(l.poster)}" alt="">
     <div class="txt">
       <h3>${esc(l.title)}</h3>
@@ -171,15 +288,21 @@ function open(l) {
   $('#jumph').textContent = l.jumpLabel || 'Jump to a part';
   if (v.getAttribute('src') !== l.video) { v.src = l.video; v.poster = l.poster; }
   $('#chips').innerHTML = l.parts.map((p, i) => {
-    const th = l.thumb(p);
-    const pic = th ? `<img src="${esc(th)}" alt="" loading="lazy">`
-      : `<span class="all" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="#1A1A1A"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>`;
+    const th = l.thumb ? l.thumb(p) : '';
+    let pic;
+    if (th) pic = `<img src="${esc(th)}" alt="" loading="lazy">`;
+    else if (p.label) pic = `<span class="numtile${p.word ? ' word' : ''}" style="--c:${NC[(+p.label || 0) - 1] || '#1A1A1A'}" aria-hidden="true">${esc(p.label)}</span>`;
+    else pic = `<span class="all" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="#1A1A1A"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></span>`;
     return `<button class="chip" type="button" data-i="${i}">${pic}<b>${esc(p.name)}</b></button>`;
   }).join('');
+  status.textContent = ''; tip.hidden = true;
+  $('#game').hidden = l.game !== 'numbers';
+  stopGame();
   window.scrollTo(0, 0);
 }
 function home() {
   cur = null;
+  stopGame();
   v.pause();
   $('#player').hidden = true;
   $('#home').hidden = false;
